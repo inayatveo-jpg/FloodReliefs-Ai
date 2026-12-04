@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+.env
+.venv/
+data/*.db
+data/traces/*
+data/plans/*
