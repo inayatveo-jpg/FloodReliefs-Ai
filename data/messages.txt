@@ -1,1 +1,57 @@
-# Add operational messages here. Separate messages with a line containing ---\n
+From: Ayesha Khan
+Date: 2026-12-04
+Our community school in Sector A is sheltering 45 families. There are 18 empty rooms available for additional families. We need blankets and drinking water for the people currently staying here.
+
+---
+
+From: Bilal Ahmed
+Date: 2026-12-04
+The medical team at Sector A school has 2 doctors and 4 nurses available today. We urgently need first-aid kits, basic medicines, and a refrigerator for temperature-sensitive medical supplies.
+
+---
+
+From: Hamza Raza
+Date: 2026-12-04
+We have 3 vans available for relief transport. Each van can carry 12 people per trip. The road near the old bridge is blocked, so do not send vehicles through that route.
+
+---
+
+Sender: Sana Malik
+Date: 2026-12-04
+A local kitchen can prepare 300 meal packets per day. At the moment, 120 people need meals at the community school in Sector A.
+
+---
+
+From: Usman Ali
+Date: 2026-12-04
+I can arrange 200 meal packets per day from the community kitchen starting tomorrow. Please confirm whether the kitchen capacity is 300 or 200 packets per day.
+
+---
+
+From: Mariam Shah
+Date: 2026-12-04
+I can volunteer for the morning shift from 8:00 AM to 12:00 PM. I have experience in first aid and can help the medical team.
+
+---
+
+From: Farhan Iqbal
+Date: 2026-12-04
+A donor has offered PKR 150,000 for flood-relief supplies. The amount is pledged but has not yet been received. Please record it as a pledge, not available cash.
+
+---
+
+From: Noor Fatima
+Date: 2026-12-04
+We distributed 80 food packages today at the Sector A school. We still need more clean drinking water and hygiene kits for the families.
+
+---
+
+From: Imran Shah
+Date: 2026-12-04
+The temporary shelter at Riverside Hall currently has space for 60 people. Please send any new families there only after confirming availability with the shelter coordinator.
+
+---
+
+From: Zainab Tariq
+Date: 2026-12-04
+I am available to volunteer in the evening shift from 4:00 PM to 8:00 PM. I can help register families and organize donated supplies.

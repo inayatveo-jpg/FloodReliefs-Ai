@@ -14,6 +14,14 @@ st.markdown("""<style>
 </style>""",unsafe_allow_html=True)
 st.markdown('<div class="hero"><h1>🌊 FloodRelief AI</h1><p>Smart disaster relief planning · Evidence-led operational dashboard</p></div>',unsafe_allow_html=True)
 db=Database(DATABASE_PATH); state=db.load_state()
+last_run=state.get("last_run",{})
+if last_run.get("mode")=="offline_rules":
+    st.info(
+        f"Offline rules processed {last_run.get('new_messages',0)} message(s), "
+        f"extracted {last_run.get('facts_extracted',0)} fact(s), and found "
+        f"{last_run.get('conflicts_detected',0)} conflict(s). "
+        "Zero external model calls is expected in offline mode."
+    )
 with st.sidebar:
     st.subheader("Message intake")
     uploaded=st.file_uploader("Upload TXT message file",type=["txt"])
@@ -67,7 +75,10 @@ with tabs[8]:
     if state.get("traces"):
         for i,t in enumerate(reversed(state["traces"]),1):
             with st.expander(f"Run {len(state['traces'])-i+1} · {t['totals']['calls']} calls"):
-                st.json(t["totals"]); st.code(t["text"])
+                st.json(t["totals"])
+                if t["totals"]["calls"]==0:
+                    st.caption("Offline rules ran without contacting an AI provider. Review extracted evidence in the area tabs.")
+                st.code(t["text"])
     else: st.info("No model calls recorded. Offline mode does not fabricate trace entries.")
 with tabs[9]:
     st.subheader("Export")

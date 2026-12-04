@@ -1,12 +1,12 @@
 # FloodRelief AI — Smart Disaster Relief Planning System
 
-An evidence-oriented Python/Streamlit starter application for processing incoming flood-relief messages, retaining source text, maintaining SQLite state, calculating deterministic logistics, and recording real provider usage when an LLM is configured.
+An evidence-oriented Python/Streamlit application for processing incoming flood-relief messages, retaining source text, maintaining SQLite state, calculating deterministic logistics, and recording actual provider usage when an LLM is configured.
 
 ## Important scope and safety note
 
-This implementation deliberately does **not** invent facts or produce a falsely complete six-area plan. With `LLM_PROVIDER=none`, messages are stored for review and no facts are extracted. The current extraction adapter supports Gemini and OpenAI-compatible chat completions. Extracted facts are accepted only when the model quotes an exact evidence substring from the original message. Conflicting values are retained for review rather than silently choosing the newest. This is a hackathon baseline, not a certified emergency-management system.
+This implementation deliberately does **not** invent facts or produce a falsely complete six-area plan. With `LLM_PROVIDER=none`, a deterministic offline rule extractor recognizes a limited set of explicit English facts and constraints, and attaches source-text evidence to each result. Unrecognized statements remain available for human review. This is not an offline language model and does not understand arbitrary wording or languages. Offline runs make no AI/API calls, so a trace showing zero calls is expected; the dashboard separately reports rule-extraction results. The configured online extraction adapter supports Gemini and OpenAI-compatible chat completions. Online-extracted facts are accepted only when the model quotes an exact evidence substring from the original message. Conflicting values are retained for review rather than silently choosing the newest. This is a hackathon baseline, not a certified emergency-management system.
 
-The supplied brief's external HackShpere Student Brief/sample message pack was not included, so no sample-pack facts are bundled or assumed. Operational recommendations require review by qualified coordinators.
+The sample messages in `data/messages.txt` are synthetic and intended only for testing. Operational recommendations require review by qualified coordinators.
 
 ## Setup
 
@@ -20,7 +20,7 @@ pip install -r requirements.txt
 copy .env.example .env  # Windows; on macOS/Linux use cp .env.example .env
 ```
 
-Set `LLM_PROVIDER=gemini` and `GEMINI_API_KEY`, or `LLM_PROVIDER=openai` with `OPENAI_API_KEY` and optionally `OPENAI_BASE_URL`. Choose a model identifier supported by your provider in `LLM_MODEL`. Keep `.env` private. `LLM_PROVIDER=none` runs offline without pretending to understand natural language.
+For online extraction, set `LLM_PROVIDER=gemini` and `GEMINI_API_KEY`, or `LLM_PROVIDER=openai` with `OPENAI_API_KEY` and optionally `OPENAI_BASE_URL`. Choose a model identifier supported by your provider in `LLM_MODEL`. Keep `.env` private. No key is required for offline rule extraction; it is limited to the explicit patterns described above.
 
 ## Run
 
@@ -31,6 +31,8 @@ python main.py --input data/messages.txt
 python main.py --input data/new_message.txt
 streamlit run app.py
 ```
+
+The sample file contains ten fictional messages. In offline mode, inspect each area tab for evidence-backed observations, the conflicts tab for conflicting meal-capacity claims, and the budget tab for the pledge marked as not received. A zero-call model trace is normal.
 
 Optional CLI JSON and PDF exports:
 
@@ -43,8 +45,9 @@ Separate messages in a TXT file with a line containing `---`. If no separator is
 ## Architecture
 
 - `core/message_reader.py`: bounded TXT reader and message splitting.
-- `core/ai_client.py`: provider adapter; actual token usage is recorded only when returned by provider.
-- `core/extraction.py`: Pydantic validation and evidence-substring gate.
+- `core/ai_client.py`: optional online provider adapter; actual token usage is recorded only when returned by provider.
+- `core/offline_extraction.py`: limited deterministic rule extraction with exact evidence snippets.
+- `core/extraction.py`: provider selection, Pydantic validation, and evidence-substring gate.
 - `core/conflict_resolver.py`: conservative conflict retention.
 - `core/calculator.py`: deterministic arithmetic and capacity helpers.
 - `core/planner.py`: six-area state projection and calculations where inputs exist.

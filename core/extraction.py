@@ -1,13 +1,15 @@
 from core.schemas import Extraction, Fact, Constraint
-from core.ai_client import AIError
+from core.offline_extraction import extract_offline_message
 
 def extract_message(message, ai_client):
+    if getattr(ai_client, "provider", None) in ("", "none", "offline"):
+        return extract_offline_message(message)
+
     payload=None
     error=None
     try: payload=ai_client.extract(message)
     except Exception as e: error=str(e)
     if payload is None:
-        # Offline mode intentionally does not invent structured facts.
         return Extraction(message_id=message["message_id"],sender=message.get("sender"),message_date=message.get("date"),language="unknown",relevance="needs_review",reasoning_summary=("No LLM configured; message retained for human review." if not error else f"AI extraction failed; retained for review: {error}"))
     payload=dict(payload)
     payload["message_id"]=message["message_id"]

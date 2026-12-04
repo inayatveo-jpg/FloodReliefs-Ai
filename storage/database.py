@@ -9,7 +9,7 @@ class Database:
             c.execute("CREATE TABLE IF NOT EXISTS messages (id TEXT PRIMARY KEY, payload TEXT NOT NULL, extraction TEXT NOT NULL)")
             c.execute("CREATE TABLE IF NOT EXISTS state (id INTEGER PRIMARY KEY CHECK(id=1), payload TEXT NOT NULL)")
             c.execute("CREATE TABLE IF NOT EXISTS traces (id INTEGER PRIMARY KEY AUTOINCREMENT, payload TEXT NOT NULL)")
-            c.execute("INSERT OR IGNORE INTO state(id,payload) VALUES(1,?)",(json.dumps({"messages":[],"facts":[],"conflicts":[],"plan":{},"validation":[],"traces":[],"camps":[]}),))
+            c.execute("INSERT OR IGNORE INTO state(id,payload) VALUES(1,?)",(json.dumps({"messages":[],"facts":[],"constraints":[],"conflicts":[],"plan":{},"validation":[],"traces":[],"camps":[]}),))
     def load_state(self):
         with self.connect() as c: row=c.execute("SELECT payload FROM state WHERE id=1").fetchone()
         return json.loads(row[0])
